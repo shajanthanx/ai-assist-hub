@@ -12,10 +12,14 @@
 @source inline("bg-asset-{prompt,agent,template,rule,knowledge,config,snippet}/{10,15,20}");
 
 /*
- * AI Asset Hub — Linear-inspired dark design system (see DESIGN.md).
- * Dark-only. Canvas #010102, four-step surface ladder, hairline borders,
- * a single lavender accent (#5e6ad2), and an ink text scale.
- * The 7 asset-type tints are functional in-product labels only.
+ * AI Asset Hub — Linear-inspired design system (see DESIGN.md).
+ * Ships light + dark themes. :root holds the light palette; .dark overrides
+ * the raw scale tokens with the original dark values. Semantic tokens
+ * (--background, --card, --border, …) map onto the raw scale once and resolve
+ * per-theme, so only the raw tokens differ between the two blocks.
+ * Four-step surface ladder, hairline borders, a single lavender accent
+ * (#5e6ad2), and an ink text scale. The 7 asset-type tints are functional
+ * in-product labels only.
  */
 
 @theme inline {
@@ -107,6 +111,89 @@
 :root {
   --radius: 0.5rem;
 
+  /* Surface ladder — light: a soft gray canvas with white surfaces above it */
+  --canvas: #f7f8fa;
+  --surface-1: #ffffff;
+  --surface-2: #f1f2f5;
+  --surface-3: #e8eaef;
+  --surface-4: #e1e4ea;
+  --hairline: #e6e8ed;
+  --hairline-strong: #d4d8df;
+  --hairline-tertiary: #c0c5ce;
+
+  /* Ink scale — dark text on light */
+  --ink: #0d0e12;
+  --ink-muted: #3b4048;
+  --ink-subtle: #646b76;
+  --ink-tertiary: #9298a3;
+
+  /* Brand accent (lavender) */
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --primary-hover: #4d58c4;
+  --primary-focus: #5e69d1;
+
+  /* Mapped semantic tokens (shared across themes; resolve via the raw scale) */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--surface-1);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--ink);
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-subtle);
+  --accent: var(--surface-3);
+  --accent-foreground: var(--ink);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--primary-focus);
+
+  /* Asset-type tints — darkened for legibility on white */
+  --asset-prompt: #7c5cf0;
+  --asset-prompt-fg: #ffffff;
+  --asset-agent: #b06f0c;
+  --asset-agent-fg: #ffffff;
+  --asset-template: #0284c7;
+  --asset-template-fg: #ffffff;
+  --asset-rule: #e11d48;
+  --asset-rule-fg: #ffffff;
+  --asset-knowledge: #059669;
+  --asset-knowledge-fg: #ffffff;
+  --asset-config: #6366f1;
+  --asset-config-fg: #ffffff;
+  --asset-snippet: #db2777;
+  --asset-snippet-fg: #ffffff;
+
+  /* Charts */
+  --chart-1: #5e6ad2;
+  --chart-2: #7c5cf0;
+  --chart-3: #0284c7;
+  --chart-4: #059669;
+  --chart-5: #b06f0c;
+
+  /* Sidebar */
+  --sidebar: #fbfbfd;
+  --sidebar-foreground: var(--ink-muted);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-3);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--primary-focus);
+}
+
+/*
+ * Dark theme — overrides only the raw scale tokens (and the few semantic
+ * tokens that aren't a pure function of the scale). These values are the
+ * original dark design system, unchanged, so dark mode is pixel-identical.
+ */
+.dark {
   /* Surface ladder */
   --canvas: #010102;
   --surface-1: #0f1011;
@@ -123,32 +210,15 @@
   --ink-subtle: #8a8f98;
   --ink-tertiary: #62666d;
 
-  /* Brand accent (lavender) */
-  --primary: #5e6ad2;
-  --primary-foreground: #ffffff;
+  /* Brand accent (lavender) — brighter hover on dark */
   --primary-hover: #828fff;
-  --primary-focus: #5e69d1;
 
-  /* Mapped semantic tokens */
-  --background: var(--canvas);
-  --foreground: var(--ink);
-  --card: var(--surface-1);
-  --card-foreground: var(--ink);
+  /* Popover sits on the surface ladder in dark (no white to float against) */
   --popover: var(--surface-3);
-  --popover-foreground: var(--ink);
-  --secondary: var(--surface-3);
-  --secondary-foreground: var(--ink);
-  --muted: var(--surface-2);
-  --muted-foreground: var(--ink-subtle);
-  --accent: var(--surface-3);
-  --accent-foreground: var(--ink);
+
+  /* Status colors tuned for dark surfaces */
   --destructive: #e5484d;
-  --destructive-foreground: #ffffff;
   --success: #27a644;
-  --success-foreground: #ffffff;
-  --border: var(--hairline);
-  --input: var(--hairline-strong);
-  --ring: var(--primary-focus);
 
   /* Asset-type tints */
   --asset-prompt: #8b7cf6;
@@ -175,13 +245,6 @@
 
   /* Sidebar */
   --sidebar: #0a0b0c;
-  --sidebar-foreground: var(--ink-muted);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--surface-3);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--hairline);
-  --sidebar-ring: var(--primary-focus);
 }
 
 @layer base {
@@ -190,6 +253,10 @@
   }
 
   html {
+    color-scheme: light;
+  }
+
+  .dark {
     color-scheme: dark;
   }
 

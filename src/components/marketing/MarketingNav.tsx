@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function MarketingNav() {
   return (
@@ -18,6 +19,7 @@ export function MarketingNav() {
           <span className="text-sm font-semibold tracking-tight text-foreground">AI Asset Hub</span>
         </Link>
         <nav className="flex items-center gap-2">
+          <ThemeToggle />
           <Button variant="ghost" size="sm" asChild>
             <Link href="/login">Sign in</Link>
           </Button>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { UserMenu } from "./UserMenu";
 
 export function DashboardTopBar() {
@@ -24,6 +25,7 @@ export function DashboardTopBar() {
         <Button asChild size="sm">
           <Link href="/workspace">Open workspace</Link>
         </Button>
+        <ThemeToggle />
         <UserMenu />
       </div>
     </header>

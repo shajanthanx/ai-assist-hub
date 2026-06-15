@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Layers, PanelLeft, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { UserMenu } from "./UserMenu";
 
 export interface Crumb {
@@ -55,6 +56,7 @@ export function WorkspaceTopBar({ crumbs, onToggleSidebar, onOpenSearch }: Props
         <kbd className="ml-1 font-mono text-[10px] text-ink-tertiary">⌘K</kbd>
       </button>
 
+      <ThemeToggle className="size-7" />
       <UserMenu />
     </header>
   );
