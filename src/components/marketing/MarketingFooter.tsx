@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Layers } from "lucide-react";
+import Image from "next/image";
 
 const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
   {
@@ -28,9 +28,13 @@ export function MarketingFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Layers className="size-4" />
-            </span>
+            <Image
+              src="/logo.png"
+              alt="AI Asset Hub logo"
+              width={28}
+              height={28}
+              className="size-7"
+            />
             <span className="text-sm font-semibold tracking-tight text-foreground">
               AI Asset Hub
             </span>

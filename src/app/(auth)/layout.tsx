@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Check, Layers } from "lucide-react";
+import Image from "next/image";
+import { Check } from "lucide-react";
 
 const valueProps = [
   "Version history for every prompt, agent and rule.",
@@ -13,9 +14,14 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       {/* Brand panel */}
       <aside className="hidden flex-col justify-between border-r border-hairline bg-surface-1 p-10 md:flex">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Layers className="size-4" aria-hidden="true" />
-          </span>
+          <Image
+            src="/logo.png"
+            alt="AI Asset Hub logo"
+            width={32}
+            height={32}
+            className="size-8"
+            priority
+          />
           <span className="text-sm font-semibold tracking-tight text-foreground">AI Asset Hub</span>
         </div>
 
