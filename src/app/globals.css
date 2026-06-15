@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Safelist the asset-type color utilities. These are applied via interpolated
+ * class names (e.g. `bg-${ASSET_TW[type]}`), which the Tailwind JIT scanner
+ * can't see in source, so force-generate them here.
+ */
+@source inline("{bg,text,border}-asset-{prompt,agent,template,rule,knowledge,config,snippet}");
+@source inline("bg-asset-{prompt,agent,template,rule,knowledge,config,snippet}/{10,15,20}");
+
+/*
+ * AI Asset Hub — Linear-inspired dark design system (see DESIGN.md).
+ * Dark-only. Canvas #010102, four-step surface ladder, hairline borders,
+ * a single lavender accent (#5e6ad2), and an ink text scale.
+ * The 7 asset-type tints are functional in-product labels only.
+ */
+
+@theme inline {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
+    monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  /* Core semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-focus: var(--primary-focus);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Surface ladder + hairlines + ink scale */
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-hairline-tertiary: var(--hairline-tertiary);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-tertiary: var(--ink-tertiary);
+
+  /* Asset-type tints (in-product labels only) */
+  --color-asset-prompt: var(--asset-prompt);
+  --color-asset-prompt-foreground: var(--asset-prompt-fg);
+  --color-asset-agent: var(--asset-agent);
+  --color-asset-agent-foreground: var(--asset-agent-fg);
+  --color-asset-template: var(--asset-template);
+  --color-asset-template-foreground: var(--asset-template-fg);
+  --color-asset-rule: var(--asset-rule);
+  --color-asset-rule-foreground: var(--asset-rule-fg);
+  --color-asset-knowledge: var(--asset-knowledge);
+  --color-asset-knowledge-foreground: var(--asset-knowledge-fg);
+  --color-asset-config: var(--asset-config);
+  --color-asset-config-foreground: var(--asset-config-fg);
+  --color-asset-snippet: var(--asset-snippet);
+  --color-asset-snippet-foreground: var(--asset-snippet-fg);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar (shadcn sidebar primitive) */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Surface ladder */
+  --canvas: #010102;
+  --surface-1: #0f1011;
+  --surface-2: #141516;
+  --surface-3: #18191a;
+  --surface-4: #191a1b;
+  --hairline: #23252a;
+  --hairline-strong: #34343a;
+  --hairline-tertiary: #3e3e44;
+
+  /* Ink scale */
+  --ink: #f7f8f8;
+  --ink-muted: #d0d6e0;
+  --ink-subtle: #8a8f98;
+  --ink-tertiary: #62666d;
+
+  /* Brand accent (lavender) */
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --primary-hover: #828fff;
+  --primary-focus: #5e69d1;
+
+  /* Mapped semantic tokens */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--surface-1);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-3);
+  --popover-foreground: var(--ink);
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-subtle);
+  --accent: var(--surface-3);
+  --accent-foreground: var(--ink);
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --success: #27a644;
+  --success-foreground: #ffffff;
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--primary-focus);
+
+  /* Asset-type tints */
+  --asset-prompt: #8b7cf6;
+  --asset-prompt-fg: #ffffff;
+  --asset-agent: #f5a623;
+  --asset-agent-fg: #1a1206;
+  --asset-template: #38bdf8;
+  --asset-template-fg: #04181f;
+  --asset-rule: #f87171;
+  --asset-rule-fg: #2a0606;
+  --asset-knowledge: #34d399;
+  --asset-knowledge-fg: #05231a;
+  --asset-config: #818cf8;
+  --asset-config-fg: #ffffff;
+  --asset-snippet: #f472b6;
+  --asset-snippet-fg: #2a0617;
+
+  /* Charts */
+  --chart-1: #5e6ad2;
+  --chart-2: #828fff;
+  --chart-3: #38bdf8;
+  --chart-4: #34d399;
+  --chart-5: #f5a623;
+
+  /* Sidebar */
+  --sidebar: #0a0b0c;
+  --sidebar-foreground: var(--ink-muted);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-3);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--primary-focus);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  /* Linear-style aggressive negative tracking on large display type */
+  .tracking-display {
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+}
+
+/* Minimal markdown preview styling (no typography plugin) */
+.prose-aah {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.prose-aah h1,
+.prose-aah h2,
+.prose-aah h3,
+.prose-aah h4 {
+  color: var(--foreground);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 1.5em 0 0.5em;
+  line-height: 1.3;
+}
+.prose-aah h1 {
+  font-size: 1.6em;
+}
+.prose-aah h2 {
+  font-size: 1.3em;
+}
+.prose-aah h3 {
+  font-size: 1.1em;
+}
+.prose-aah p,
+.prose-aah ul,
+.prose-aah ol,
+.prose-aah blockquote,
+.prose-aah pre,
+.prose-aah table {
+  margin: 0.75em 0;
+}
+.prose-aah ul,
+.prose-aah ol {
+  padding-left: 1.4em;
+}
+.prose-aah ul {
+  list-style: disc;
+}
+.prose-aah ol {
+  list-style: decimal;
+}
+.prose-aah a {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-aah code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-aah pre {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.prose-aah pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.825em;
+}
+.prose-aah blockquote {
+  border-left: 2px solid var(--hairline-strong);
+  padding-left: 1em;
+  color: var(--ink-subtle);
+}
+.prose-aah hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 1.5em 0;
+}
+.prose-aah table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prose-aah th,
+.prose-aah td {
+  border: 1px solid var(--hairline);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.prose-aah strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
