@@ -19,7 +19,9 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get("next") ?? "/dashboard";
 
   const fail = (reason: string) =>
-    NextResponse.redirect(new URL(`/login?error=confirm&reason=${encodeURIComponent(reason)}`, origin));
+    NextResponse.redirect(
+      new URL(`/login?error=confirm&reason=${encodeURIComponent(reason)}`, origin),
+    );
 
   if (supabaseError) return fail(supabaseError);
 

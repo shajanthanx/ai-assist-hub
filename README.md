@@ -35,6 +35,7 @@ In the Supabase dashboard, open **SQL Editor**, paste the contents of [`supabase
 In the Supabase dashboard under **Authentication → Providers → Email**, turn **"Confirm email" OFF**. Sign-up then logs you straight in — no email round-trip, no link to click. This is the most reliable path, especially on corporate email (mail gateways often pre-open links and consume Supabase's single-use confirmation token before you click it, producing a misleading "link invalid or expired").
 
 **Option B — keep email confirmation (production).**
+
 1. Under **Authentication → URL Configuration**, set **Site URL** to your app origin (`http://localhost:3000` locally) and add `http://localhost:3000/auth/confirm` (plus your deployed `https://<domain>/auth/confirm`) to **Redirect URLs**.
 2. Under **Authentication → Email Templates → Confirm signup**, change the link to the verifier-independent token-hash form (works across devices, unlike the default PKCE link):
    ```
